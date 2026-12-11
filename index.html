@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Jelajah Roda — Berkendara 3D</title>
+<meta name="description" content="Jelajahi bukit, lembah, dan sungai dengan mobil, bus, truk, polisi, atau pemadam. Ganti warna dan aksesoris sesukamu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232a6f3a'/%3E%3Ccircle cx='20' cy='44' r='8' fill='%23222'/%3E%3Ccircle cx='46' cy='44' r='8' fill='%23222'/%3E%3Cpath d='M8 42V30l8-4 8-10h18l8 12h6v14z' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🚙 Memuat dunia…</div>
+
+<div id="hud">
+  <div class="spd"><b id="speed">0</b><small>km/j</small></div>
+  <div id="status"></div>
+</div>
+<div id="topbar">
+  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnGarage" class="chip" title="Garasi (G)">🔧 Garasi</button>
+  <button id="btnSiren" class="chip" title="Sirene (L)" hidden>🚨</button>
+  <button id="btnCam" class="chip" title="Ganti kamera (C)">📷</button>
+  <button id="btnReset" class="chip" title="Kembali ke jalan (R)">↩️</button>
+  <button id="btnMute" class="chip" title="Suara (M)">🔊</button>
+</div>
+<div id="toast"></div>
+
+<div id="touchUI">
+  <div class="tl"><button id="tLeft">◀</button><button id="tRight">▶</button></div>
+  <div class="tr"><button id="tHorn">📯</button><button id="tSiren">🚨</button><button id="tBrake">⏹</button><button id="tGas" class="gas">▲</button></div>
+</div>
+
+<aside id="panel">
+  <header class="phead">
+    <h1><span class="logo">🚙</span> Garasi <small id="vehName"></small></h1>
+    <button id="closePanel" class="x" title="Tutup" aria-label="Tutup">✕</button>
+  </header>
+  <div class="panes">
+    <button id="btnStart" class="hero"><span class="ic">🛣️</span><span class="tx"><b>Mulai berkendara</b><small>Bukit, lembah, dan sungai menunggu</small></span><span class="go">Jalan ▸</span></button>
+
+    <section><h2><i>🚗</i> Kendaraan</h2><div class="modes" id="vehicles"></div></section>
+
+    <section><h2><i>🎨</i> Warna cat</h2>
+      <div class="swatchline"><div class="swatches" id="swPaint"></div><input type="color" id="colPaint" value="#e53935" title="Pilih warna sendiri"></div>
+    </section>
+
+    <section><h2><i>🛞</i> Roda</h2>
+      <div class="modes four" id="wheelStyles"></div>
+      <div class="cap">Warna velg</div>
+      <div class="swatchline"><div class="swatches" id="swRim"></div></div>
+    </section>
+
+    <section><h2><i>🚨</i> Sirene atap</h2>
+      <div class="modes five" id="sirens"></div>
+      <p class="note">Tekan <kbd>L</kbd> atau tombol 🚨 untuk menyalakan.</p>
+    </section>
+
+    <section><h2><i>🧰</i> Aksesoris</h2>
+      <label class="switch"><span class="ic">🧳</span><span class="tx">Rak atap &amp; koper</span><input type="checkbox" id="chk_rack"></label>
+      <label class="switch"><span class="ic">🛡️</span><span class="tx">Bumper pelindung depan</span><input type="checkbox" id="chk_bull"></label>
+      <label class="switch"><span class="ic">🏁</span><span class="tx">Spoiler belakang</span><input type="checkbox" id="chk_spoiler"></label>
+      <label class="switch"><span class="ic">💡</span><span class="tx">Lampu tembak atap</span><input type="checkbox" id="chk_lamps"></label>
+      <label class="switch"><span class="ic">🇮🇩</span><span class="tx">Bendera merah putih</span><input type="checkbox" id="chk_flag"></label>
+      <div class="cap">Kaca film</div>
+      <div class="modes" id="tints"></div>
+    </section>
+
+    <section><h2><i>🌤️</i> Suasana <span id="timeName"></span></h2>
+      <div class="times" id="times"></div>
+      <label class="switch"><span class="ic">🔊</span><span class="tx">Suara</span><input type="checkbox" id="chkSound" checked></label>
+      <button id="btnShow" class="wide">🔄 Lihat kendaraan berputar</button>
+    </section>
+
+    <section><h2><i>🎮</i> Cara main</h2>
+      <p class="note"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau panah: gas, rem, belok · <kbd>Spasi</kbd> rem tangan (drift) · <kbd>Shift</kbd> turbo · <kbd>H</kbd> klakson · <kbd>L</kbd> sirene · <kbd>C</kbd> kamera · <kbd>R</kbd> kembali ke jalan · <kbd>G</kbd> buka garasi. Geser layar untuk memutar kamera. Di HP, pakai tombol di layar.</p>
+    </section>
+  </div>
+</aside>
+
+<script>
+window.addEventListener('error',function(e){var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
+</script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
