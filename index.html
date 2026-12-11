@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -31,9 +31,10 @@
 <div id="toast"></div>
 
 <div id="touchUI">
-  <div class="tl"><button id="tLeft">◀</button><button id="tRight">▶</button></div>
-  <div class="tr"><button id="tHorn">📯</button><button id="tSiren">🚨</button><button id="tBrake">⏹</button><button id="tGas" class="gas">▲</button></div>
+  <div class="tl"><div id="joy" aria-label="Joystick"><div id="joyBase"><i class="jm up">▲</i><i class="jm dn">▼</i><i class="jm lf">◀</i><i class="jm rt">▶</i><div id="joyKnob"></div></div></div></div>
+  <div class="tr"><button id="tBoost">🚀</button><button id="tHb">🛑</button><button id="tHorn">📯</button><button id="tSiren">🚨</button></div>
 </div>
+
 
 <aside id="panel">
   <header class="phead">
@@ -94,6 +95,6 @@
 <script>
 window.addEventListener('error',function(e){var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
