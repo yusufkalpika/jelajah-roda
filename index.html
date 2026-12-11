@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -21,12 +21,13 @@
 </div>
 <div id="topbar">
   <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
-  <button id="btnGarage" class="chip" title="Garasi (G)">🔧 Garasi</button>
   <button id="btnSiren" class="chip" title="Sirene (L)" hidden>🚨</button>
   <button id="btnCam" class="chip" title="Ganti kamera (C)">📷</button>
   <button id="btnReset" class="chip" title="Kembali ke jalan (R)">↩️</button>
   <button id="btnMute" class="chip" title="Suara (M)">🔊</button>
 </div>
+<button id="btnGarage" title="Buka menu garasi (G)" aria-label="Buka menu garasi">🎛️</button>
+<div id="featBar" hidden></div>
 <div id="toast"></div>
 
 <div id="touchUI">
@@ -85,7 +86,7 @@
     </section>
 
     <section><h2><i>🎮</i> Cara main</h2>
-      <p class="note"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau panah: gas, rem, belok · <kbd>Spasi</kbd> rem tangan (drift) · <kbd>Shift</kbd> turbo · <kbd>H</kbd> klakson · <kbd>L</kbd> sirene · <kbd>C</kbd> kamera · <kbd>R</kbd> kembali ke jalan · <kbd>G</kbd> buka garasi. Geser layar untuk memutar kamera. Di HP, pakai tombol di layar.</p>
+      <p class="note"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau panah: gas, rem, belok · <kbd>Spasi</kbd> rem tangan (drift) · <kbd>Shift</kbd> turbo · <kbd>H</kbd> klakson · <kbd>L</kbd> sirene · <kbd>C</kbd> kamera · <kbd>R</kbd> kembali ke jalan · <kbd>G</kbd> buka garasi · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> fitur khas kendaraan (pemadam: tangga &amp; air, <kbd>Q</kbd>/<kbd>E</kbd> menoleh tangga). Geser layar untuk memutar kamera. Di HP, pakai tombol di layar.</p>
     </section>
   </div>
 </aside>
@@ -93,6 +94,6 @@
 <script>
 window.addEventListener('error',function(e){var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
