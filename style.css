@@ -126,3 +126,4 @@ body.touch #featBar{top:116px;right:14px}
 #touchUI .tl{align-items:flex-end}
 #touchUI #tBoost,#touchUI #tHb{width:60px;height:60px;font-size:22px}
 @media (max-width:520px){#joy{width:164px;height:164px}#joyBase{width:132px;height:132px}#joyKnob{width:56px;height:56px;margin:-28px 0 0 -28px}}
+#touchUI{flex-direction:row-reverse}
