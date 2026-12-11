@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -71,8 +71,16 @@
 
     <section><h2><i>🌤️</i> Suasana <span id="timeName"></span></h2>
       <div class="times" id="times"></div>
-      <label class="switch"><span class="ic">🔊</span><span class="tx">Suara</span><input type="checkbox" id="chkSound" checked></label>
+      <label class="switch"><span class="ic">🔊</span><span class="tx">Suara mesin &amp; klakson</span><input type="checkbox" id="chkSound" checked></label>
       <button id="btnShow" class="wide">🔄 Lihat kendaraan berputar</button>
+    </section>
+
+    <section>
+      <h2><i>🎵</i> Musik <span id="musicState"></span></h2>
+      <button id="btnMusic" class="wide" disabled>🎵 Putar musik</button>
+      <div class="slider"><span class="end" title="Pelan">🔈</span><input type="range" id="vol" min="0" max="100" step="1" value="60" aria-label="Volume musik"><span class="end" title="Keras">🔊</span></div>
+      <div id="musicBox"><div id="ytplayer"></div></div>
+      <p class="note" id="musicNote">Lagu yang sama dengan Bianglala 3D, diputar dari YouTube.</p>
     </section>
 
     <section><h2><i>🎮</i> Cara main</h2>
@@ -84,6 +92,6 @@
 <script>
 window.addEventListener('error',function(e){var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
