@@ -150,3 +150,6 @@ a.chip,#btnHome{touch-action:manipulation;-webkit-tap-highlight-color:transparen
   body>#topbar{zoom:.72}
   #touchUI .tl{zoom:.8}
 }
+
+/* Kendaraan terkunci (koin) */
+#vehicles .tile{position:relative}#vehicles .tile .lk{display:none;position:absolute;top:3px;right:5px;font-size:13px;font-style:normal}#vehicles .tile.locked{opacity:.6}#vehicles .tile.locked .lk{display:block}#btnKoin b{font-size:15px}
